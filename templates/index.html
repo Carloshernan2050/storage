@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="/static/templates.css">
+</head>
+<body>
+    <header>
+        Lista de Tareas
+    </header>
+
+    <main class="container">
+        <section class="todo-app">
+            <h1>Gestor de Tareas</h1>
+
+            <form id="todoForm" class="form-row" onsubmit="return false;">
+                <input id="todoInput" type="text" placeholder="Añadir nueva tarea..." autocomplete="off" />
+                <button id="addTodoBtn" type="button">Añadir</button>
+            </form>
+
+            <div class="form-row" style="align-items:center; gap:10px; margin-top:8px;">
+                <label for="filterSelect">Filtro:</label>
+                <select id="filterSelect" aria-label="Filtro de tareas">
+                    <option value="all">Todas</option>
+                    <option value="active">Activas</option>
+                    <option value="completed">Completadas</option>
+                </select>
+
+                <button id="clearCompleted" style="margin-left:auto; background:#ef4444; border-color:transparent;">Eliminar completadas</button>
+            </div>
+
+            <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+            <div id="todoFooter" class="form-row" style="margin-top:12px; justify-content:space-between;">
+                <div id="todoCount">0 tareas</div>
+                <div>
+                    <button id="saveSnapshot" title="Guardar copia en LocalStorage">Guardar copia</button>
+                    <button id="loadSnapshot" title="Cargar copia desde LocalStorage">Cargar copia</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/javascript.js"></script>
+</body>
+</html>
